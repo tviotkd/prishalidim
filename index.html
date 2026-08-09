@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>בדיקת פרישה מדומה חינם — קפלן דהאן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#0C2130;
+    --navy-900:#123245;
+    --navy-800:#1B4A63;
+    --gold-600:#B8863E;
+    --gold-500:#C9A227;
+    --gold-100:#F6EFDC;
+    --paper:#F5F7F8;
+    --card:#FFFFFF;
+    --ink:#152430;
+    --ink-soft:#5B6B72;
+    --line:#E1E7EA;
+    --good:#2E7D5B;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;scroll-behavior:smooth;}
+  body{background:var(--paper);color:var(--ink);font-family:'Heebo',sans-serif;line-height:1.5;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px;}
+  h1,h2,h3{font-family:'Frank Ruhl Libre',serif;margin:0;}
+  a{color:inherit;}
+
+  /* HEADER */
+  header{background:var(--navy-950);color:#fff;padding:14px 0;}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .logo{font-family:'Frank Ruhl Libre',serif;font-weight:800;font-size:20px;letter-spacing:.02em;}
+  .logo span{color:var(--gold-500);}
+  .logo .sub{display:block;font-family:'Heebo';font-weight:400;font-size:11px;color:#B8C4CC;letter-spacing:.06em;}
+  .header-phone{font-size:14px;color:#DDE6EA;}
+  .header-phone b{color:var(--gold-500);}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(160deg,var(--navy-950) 0%,var(--navy-800) 100%);
+    color:#fff;padding:56px 0 64px;text-align:center;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(circle at 15% 30%, rgba(201,162,39,.10) 0, transparent 45%),
+                      radial-gradient(circle at 85% 75%, rgba(201,162,39,.08) 0, transparent 45%);
+  }
+  .hero-inner{position:relative;}
+  .eyebrow{
+    display:inline-block;background:rgba(201,162,39,.15);color:var(--gold-500);
+    border:1px solid rgba(201,162,39,.4);padding:5px 16px;border-radius:20px;
+    font-size:12.5px;font-weight:600;letter-spacing:.05em;margin-bottom:18px;
+  }
+  .hero h1{font-size:clamp(26px,4vw,40px);font-weight:900;line-height:1.28;margin-bottom:14px;}
+  .hero h1 .hl{color:var(--gold-500);}
+  .hero p.lead{font-size:16.5px;color:#CBD8DE;max-width:560px;margin:0 auto 30px;}
+  .cta-btn{
+    display:inline-block;background:var(--gold-500);color:var(--navy-950);
+    font-weight:700;font-size:16px;padding:15px 38px;border-radius:8px;
+    text-decoration:none;box-shadow:0 6px 20px rgba(201,162,39,.35);
+    border:none;cursor:pointer;font-family:'Heebo';
+  }
+  .cta-btn:hover{background:#DDB44E;}
+  .hero .microcopy{margin-top:12px;font-size:12.5px;color:#93A6AF;}
+
+  /* WHY CARDS */
+  .section{padding:52px 0;}
+  .section h2{font-size:26px;text-align:center;color:var(--navy-950);margin-bottom:8px;}
+  .section .sub{text-align:center;color:var(--ink-soft);font-size:15px;max-width:520px;margin:0 auto 34px;}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media (max-width:760px){.why-grid{grid-template-columns:1fr;}}
+  .why-card{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 20px;text-align:center;
+  }
+  .why-card .ic{
+    width:46px;height:46px;border-radius:50%;background:var(--gold-100);color:var(--gold-600);
+    display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 14px;font-weight:700;
+  }
+  .why-card h3{font-size:17px;color:var(--navy-900);margin-bottom:8px;}
+  .why-card p{font-size:14px;color:var(--ink-soft);margin:0;}
+
+  /* QUIZ */
+  .quiz-section{background:var(--navy-950);padding:56px 0;}
+  .quiz-card{
+    background:#fff;border-radius:16px;max-width:620px;margin:0 auto;box-shadow:0 20px 50px rgba(0,0,0,.25);
+    overflow:hidden;
+  }
+  .quiz-head{
+    background:var(--navy-900);color:#fff;padding:22px 26px;text-align:center;
+  }
+  .quiz-head h2{font-size:20px;color:#fff;}
+  .quiz-head p{margin:6px 0 0;font-size:13px;color:#B8C4CC;}
+  .progress-bar{height:5px;background:var(--line);}
+  .progress-fill{height:100%;background:var(--gold-500);width:20%;transition:width .3s;}
+  .quiz-body{padding:28px 26px 8px;}
+  .q-step{display:none;}
+  .q-step.active{display:block;}
+  .q-step h3{font-size:16.5px;color:var(--navy-950);margin-bottom:16px;text-align:center;}
+  .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .choice-btn{
+    padding:14px 8px;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfc;
+    font-family:'Heebo';font-size:14.5px;font-weight:600;color:var(--navy-900);cursor:pointer;text-align:center;
+  }
+  .choice-btn:hover{border-color:var(--gold-500);}
+  .choice-btn.selected{border-color:var(--gold-500);background:var(--gold-100);color:var(--navy-950);}
+  .num-q input{
+    width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;
+    font-family:'Heebo';font-size:16px;text-align:center;color:var(--navy-950);
+  }
+  .num-q .unit{text-align:center;color:var(--ink-soft);font-size:12.5px;margin-top:6px;}
+  .quiz-nav{display:flex;justify-content:space-between;padding:20px 26px 26px;gap:10px;}
+  .btn-secondary{
+    background:none;border:1.5px solid var(--line);color:var(--ink-soft);padding:11px 20px;border-radius:8px;
+    font-family:'Heebo';font-size:14px;cursor:pointer;
+  }
+  .btn-primary{
+    background:var(--navy-950);color:#fff;border:none;padding:11px 26px;border-radius:8px;
+    font-family:'Heebo';font-size:14.5px;font-weight:700;cursor:pointer;flex:1;
+  }
+  .btn-primary:disabled{opacity:.4;cursor:not-allowed;}
+
+  /* RESULT TEASER */
+  .result-view{padding:30px 26px 8px;text-align:center;}
+  .result-view .tag{
+    display:inline-block;background:var(--gold-100);color:var(--gold-600);font-weight:700;
+    font-size:12.5px;padding:5px 14px;border-radius:20px;margin-bottom:14px;
+  }
+  .result-num{
+    font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:38px;color:var(--navy-950);
+    margin:6px 0 4px;
+  }
+  .result-num small{font-size:16px;font-weight:600;color:var(--ink-soft);}
+  .result-view .blur-note{
+    background:var(--paper);border:1px dashed var(--line);border-radius:10px;padding:14px 16px;
+    font-size:13.5px;color:var(--ink-soft);margin:18px 0;
+  }
+  .result-view p.expl{font-size:14px;color:var(--ink-soft);max-width:440px;margin:0 auto 8px;}
+
+  /* LEAD FORM */
+  .lead-form{padding:6px 26px 30px;}
+  .lead-form .field{margin-bottom:12px;}
+  .lead-form label{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:5px;}
+  .lead-form input{
+    width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:9px;
+    font-family:'Heebo';font-size:15px;color:var(--ink);
+  }
+  .lead-form input:focus{outline:none;border-color:var(--gold-500);}
+  .submit-btn{
+    width:100%;background:var(--gold-500);color:var(--navy-950);border:none;padding:15px;
+    border-radius:9px;font-family:'Heebo';font-weight:800;font-size:15.5px;cursor:pointer;margin-top:6px;
+  }
+  .submit-btn:hover{background:#DDB44E;}
+  .lead-form .privacy{font-size:11.5px;color:#8FA0A8;text-align:center;margin-top:10px;}
+  .thanks{display:none;text-align:center;padding:50px 26px;}
+  .thanks .ic{font-size:44px;margin-bottom:12px;}
+  .thanks h3{font-size:20px;color:var(--navy-950);margin-bottom:8px;}
+  .thanks p{color:var(--ink-soft);font-size:14.5px;}
+
+  /* TRUST BAND */
+  .trust-band{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:34px 0;}
+  .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;}
+  @media (max-width:760px){.trust-grid{grid-template-columns:1fr 1fr;}}
+  .trust-item{padding:10px;}
+  .trust-item .ic{font-size:22px;color:var(--gold-600);margin-bottom:8px;}
+  .trust-item div.t{font-size:13.5px;font-weight:600;color:var(--navy-900);}
+
+  /* FOOTER */
+  footer{background:var(--navy-950);color:#93A6AF;padding:26px 0;text-align:center;font-size:12.5px;}
+  footer .fname{color:#fff;font-weight:700;font-size:14px;margin-bottom:4px;}
+  footer .disclaimer{max-width:640px;margin:14px auto 0;font-size:11px;line-height:1.6;color:#71838C;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="logo">קפלן <span>דהאן</span><span class="sub">פירמה לביטוח ופיננסים</span></div>
+    <div class="header-phone">☎ <b>03-3731410</b></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">בדיקה אישית וללא עלות</span>
+    <h1>עובדים ומקבלים קצבה במקביל?<br>יש לכם <span class="hl">פוטנציאל להכנסה נטו גבוהה יותר</span> בכל חודש</h1>
+    <p class="lead">מסלול פרישה מדומה יכול לחסוך לכם מאות ואף אלפי שקלים בחודש במיסוי הקצבה — הכול תלוי בתזמון ובאופן שבו בונים את זה נכון. בדקו תוך דקה אם זה רלוונטי לכם.</p>
+    <a href="#quiz" class="cta-btn">בצעו בדיקה חינם ←</a>
+    <div class="microcopy">ללא התחייבות · תוצאה ראשונית מיידית · חוזרים אליכם עם הבדיקה המדויקת</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>למה כדאי לבדוק את זה?</h2>
+    <p class="sub">פרישה מדומה היא לא עבור כולם — אבל כשהיא רלוונטית, ההבדל בכיס משמעותי</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="ic">₪</div>
+        <h3>הכנסה נטו גבוהה יותר</h3>
+        <p>תזמון נכון של תחילת הקצבה ומיצוי הפטורים המגיעים לכם יכולים להגדיל משמעותית את הסכום שנשאר בכיס בכל חודש.</p>
+      </div>
+      <div class="why-card">
+        <div class="ic">%</div>
+        <h3>ניצול פטורי מס</h3>
+        <p>רבים לא ממצים את הפטור המגיע להם על הקצבה — לפעמים רק בגלל תזמון לא נכון של הבקשה מול מס הכנסה.</p>
+      </div>
+      <div class="why-card">
+        <div class="ic">✓</div>
+        <h3>בדיקה פרטנית, לא גנרית</h3>
+        <p>המספרים משתנים מאדם לאדם. הצוות שלנו בודק את הנתונים האישיים שלכם ואומר בדיוק כמה זה שווה עבורכם.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quiz-section" id="quiz">
+  <div class="wrap">
+    <div class="quiz-card">
+
+      <div id="quizFlow">
+        <div class="quiz-head">
+          <h2>בדיקת פוטנציאל מהירה</h2>
+          <p>4 שאלות קצרות · פחות מדקה</p>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div class="quiz-body">
+          <div class="q-step active" data-step="1">
+            <h3>מה המין שלך?</h3>
+            <div class="choice-grid">
+              <button class="choice-btn" data-field="gender" data-value="male">גבר</button>
+              <button class="choice-btn" data-field="gender" data-value="female">אישה</button>
+            </div>
+          </div>
+
+          <div class="q-step" data-step="2">
+            <h3>מה הגיל שלך היום?</h3>
+            <div class="num-q">
+              <input type="number" id="qAge" min="55" max="75" placeholder="לדוגמה: 61">
+              <div class="unit">שנים</div>
+            </div>
+          </div>
+
+          <div class="q-step" data-step="3">
+            <h3>מה השכר החודשי הברוטו שלך כיום?</h3>
+            <div class="num-q">
+              <input type="number" id="qSalary" min="0" step="500" placeholder="לדוגמה: 15000">
+              <div class="unit">₪ ברוטו לחודש</div>
+            </div>
+          </div>
+
+          <div class="q-step" data-step="4">
+            <h3>מה גובה הקצבה החודשית שהיית מקבל/ת אם היית מתחיל/ה למשוך אותה כבר עכשיו?</h3>
+            <div class="num-q">
+              <input type="number" id="qPension" min="0" step="500" placeholder="לדוגמה: 8000">
+              <div class="unit">₪ ברוטו לחודש (הערכה מספיקה)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-nav">
+          <button class="btn-secondary" id="backBtn" style="visibility:hidden;">חזרה</button>
+          <button class="btn-primary" id="nextBtn" disabled>המשך</button>
+        </div>
+      </div>
+
+      <div id="resultView" style="display:none;">
+        <div class="quiz-head">
+          <h2>התוצאה הראשונית שלכם</h2>
+        </div>
+        <div class="result-view">
+          <span class="tag">פוטנציאל להמחשה</span>
+          <div class="result-num" id="resultNumber">—</div>
+          <p class="expl">זו הערכה כללית בלבד, המבוססת על מדרגות המס בלבד ולא כוללת את כל המשתנים הרלוונטיים (מקדם קצבה, ותק, פיצויים קודמים ועוד).</p>
+          <div class="blur-note">🔒 הבדיקה המדויקת — כולל הסכום המדויק שמגיע לכם ואיך למצות אותו — דורשת התאמה אישית. השאירו פרטים ונציג שלנו יחזור אליכם עם המספרים המלאים.</div>
+        </div>
+        <form class="lead-form" id="leadForm">
+          <div class="field">
+            <label>שם מלא</label>
+            <input type="text" id="leadName" required>
+          </div>
+          <div class="field">
+            <label>טלפון נייד</label>
+            <input type="tel" id="leadPhone" required pattern="[0-9\-+ ]{9,15}">
+          </div>
+          <div class="field">
+            <label>אימייל (לא חובה)</label>
+            <input type="email" id="leadEmail">
+          </div>
+          <button type="submit" class="submit-btn">קבלו את הבדיקה המדויקת שלי ←</button>
+          <div class="privacy">הפרטים שלכם משמשים אך ורק ליצירת קשר בנוגע לבדיקה, ולא יועברו לגורם שלישי.</div>
+        </form>
+      </div>
+
+      <div id="thanksView" class="thanks">
+        <div class="ic">✅</div>
+        <h3>תודה, הפרטים נשלחו!</h3>
+        <p>נציג מקפלן דהאן יחזור אליכם עם הבדיקה המדויקת תוך <b>2 ימי עסקים</b>.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="trust-band">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="trust-item"><div class="ic">🎓</div><div class="t">ליווי מקצועי מתחילת התהליך ועד סופו</div></div>
+      <div class="trust-item"><div class="ic">🔒</div><div class="t">בדיקה ללא כל התחייבות</div></div>
+      <div class="trust-item"><div class="ic">🤝</div><div class="t">ליווי אישי מול מס הכנסה והקופות</div></div>
+      <div class="trust-item"><div class="ic">📋</div><div class="t">התאמה אישית למצב שלכם, לא תבנית גנרית</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fname">קפלן דהאן</div>
+    <div>פירמה לביטוח ופיננסים</div>
+    <div class="disclaimer">
+      התוצאה המוצגת במחשבון היא הערכה כללית להמחשה בלבד, המבוססת על הנתונים שהוזנו ומדרגות מס הכנסה בלבד — אינה מהווה ייעוץ מס או ייעוץ פנסיוני, ואינה מחליפה בדיקה פרטנית של הנתונים המלאים מול הקופות ומס הכנסה. הזכאות בפועל תיבדק על ידי נציג הפירמה בהתאם לנתונים האישיים המלאים.
+    </div>
+  </div>
+</footer>
+
+<script>
+// ---- מדרגות מס הכנסה מיגיעה אישית, 2026 (חודשי) ----
+const TAX_BRACKETS = [
+  {upTo: 7010,     rate: 0.10},
+  {upTo: 10060,    rate: 0.14},
+  {upTo: 19000,    rate: 0.20},
+  {upTo: 25100,    rate: 0.31},
+  {upTo: 46690,    rate: 0.35},
+  {upTo: 60130,    rate: 0.47},
+  {upTo: Infinity, rate: 0.50},
+];
+const CREDIT_VALUE = 2.25 * 242;
+function progressiveTax(income){
+  let tax=0, prev=0;
+  for(const b of TAX_BRACKETS){
+    if(income>prev){ const inB=Math.min(income,b.upTo)-prev; tax+=inB*b.rate; prev=b.upTo; } else break;
+  }
+  return Math.max(0, tax - CREDIT_VALUE);
+}
+
+const answers = {gender:null, age:null, salary:null, pension:null};
+let step = 1;
+const totalSteps = 4;
+
+function updateProgress(){
+  document.getElementById('progressFill').style.width = (step/totalSteps*100) + '%';
+}
+
+function goToStep(n){
+  document.querySelectorAll('.q-step').forEach(el=>el.classList.remove('active'));
+  document.querySelector('.q-step[data-step="'+n+'"]').classList.add('active');
+  step = n;
+  updateProgress();
+  document.getElementById('backBtn').style.visibility = n===1 ? 'hidden' : 'visible';
+  validateStep();
+}
+
+function validateStep(){
+  const nextBtn = document.getElementById('nextBtn');
+  let ok = false;
+  if(step===1) ok = !!answers.gender;
+  if(step===2) ok = !!document.getElementById('qAge').value;
+  if(step===3) ok = !!document.getElementById('qSalary').value;
+  if(step===4) ok = !!document.getElementById('qPension').value;
+  nextBtn.disabled = !ok;
+  nextBtn.textContent = step===totalSteps ? 'קבלו תוצאה ←' : 'המשך';
+}
+
+document.querySelectorAll('.choice-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const field = btn.dataset.field;
+    document.querySelectorAll('.choice-btn[data-field="'+field+'"]').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    answers[field] = btn.dataset.value;
+    validateStep();
+  });
+});
+['qAge','qSalary','qPension'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', validateStep);
+});
+
+document.getElementById('backBtn').addEventListener('click', ()=>{
+  if(step>1) goToStep(step-1);
+});
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(step===2) answers.age = parseFloat(document.getElementById('qAge').value);
+  if(step===3) answers.salary = parseFloat(document.getElementById('qSalary').value);
+  if(step===4) answers.pension = parseFloat(document.getElementById('qPension').value);
+
+  if(step < totalSteps){
+    goToStep(step+1);
+  } else {
+    showResult();
+  }
+});
+
+function showResult(){
+  const salary = answers.salary || 0;
+  const pension = answers.pension || 0;
+
+  // מס על ההכנסה המשולבת כרגע (בלי פטור, כאילו טרם קובעה זכויות)
+  const taxNow = progressiveTax(salary + pension);
+  const netNow = salary + pension - taxNow;
+
+  // "פוטנציאל" — כמה היה נטו אם 52% מהקצבה היו פטורים (תרחיש קיבוע זכויות ממוצה)
+  const taxableIfExempt = salary + pension*(1-0.52);
+  const taxIfExempt = progressiveTax(taxableIfExempt);
+  const netIfExempt = salary + pension - taxIfExempt;
+
+  const potential = Math.max(0, Math.round(netIfExempt - netNow));
+
+  document.getElementById('resultNumber').innerHTML =
+    (potential>300 ? "עד ₪"+potential.toLocaleString('he-IL') : "₪150–400")
+    + '<br><small>פוטנציאל תוספת נטו לחודש</small>';
+
+  document.getElementById('quizFlow').style.display = 'none';
+  document.getElementById('resultView').style.display = 'block';
+}
+
+document.getElementById('leadForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('leadName').value;
+  const phone = document.getElementById('leadPhone').value;
+  const email = document.getElementById('leadEmail').value;
+
+  const payload = {
+    access_key: "3196d164-1737-4d2b-b915-475e7d224172",
+    subject: "ליד חדש — בדיקת פרישה מדומה",
+    from_name: "אתר קפלן דהאן — פרישה מדומה",
+    שם: name,
+    טלפון: phone,
+    אימייל: email || "לא סופק",
+    מין: answers.gender === 'male' ? 'גבר' : 'אישה',
+    גיל: answers.age,
+    שכר_חודשי: answers.salary,
+    קצבה_משוערת: answers.pension,
+  };
+
+  fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: {"Content-Type":"application/json", Accept:"application/json"},
+    body: JSON.stringify(payload)
+  }).then(res=>res.json()).then(data=>{
+    showThanks();
+  }).catch(()=>{
+    window.location.href = "mailto:office2@kd-ins.co.il?subject=" +
+      encodeURIComponent("ליד חדש — בדיקת פרישה מדומה") + "&body=" +
+      encodeURIComponent("שם: "+name+"\nטלפון: "+phone+"\nאימייל: "+email+"\nמין: "+answers.gender+"\nגיל: "+answers.age+"\nשכר: "+answers.salary+"\nקצבה משוערת: "+answers.pension);
+    showThanks();
+  });
+});
+
+function showThanks(){
+  document.getElementById('resultView').style.display = 'none';
+  document.getElementById('thanksView').style.display = 'block';
+}
+
+updateProgress();
+</script>
+</body>
+</html>
